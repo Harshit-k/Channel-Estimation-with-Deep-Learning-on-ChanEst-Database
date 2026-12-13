@@ -6,7 +6,9 @@ The goal of the first experiment is to implement two models to learn channel est
 2. CNN - Convolutional Neural Network\
 Our goal is to perform experiments to compare their performance for channel estimation by varying hyperparameters and computing a few selected metrics.
 ## How to use this repository 
-Install the dataset ChanEst in HDF5 (.h5) format. 
+Put the ChanEst dataset in HDF5 (`.h5`) format next to `main.py`. The default
+filename is `6G_ChanEst_Dataset_10k_Samples.h5`. If it is stored elsewhere,
+pass its path with `--data`.
 ### Structure
 CNN module - cnn.py\
 MLP module - multiLayerPerceptron.py\
@@ -26,24 +28,18 @@ pip install -r requirements.txt
 It has functions defined for extracting data from the .h5 file and a function for splitting data into train and test sets.
 ### CNN and MLP module
 Each of them have functions defined for model design, training and evaluation.\
-For evaluation only MSE, NMSE and Cross-Entropy loss have been implemented yet.
+Evaluation reports MSE and NMSE. Training uses MSE loss by default.
 ### Running the main method
-1. Before running the main method re-assign the file paths according to your PC. 
-2. Keep in mind that the device selection specifies MPS backend which is for apple silicon. If you have a Windows/Linux PC please change it to CUDA like this
-
-```python
-if torch.cuda.is_available():
-    device = torch.device("cuda")
-    print("CUDA is available")
-else:
-    device = torch.device("cpu")
-    print("Using CPU, CUDA not available")
-``` 
-
-Then run the code:
+The script selects CUDA, Apple MPS, or CPU automatically. From the repository
+folder, run:
 ```bash
 python main.py
 ```
+To specify another dataset location or adjust the run:
+```bash
+python main.py --data "C:\path\to\dataset.h5" --batch-size 64 --epochs 10
+```
+The dataset split is repeatable by default; change it with `--seed`.
 ## Results observed:
-CNN outperforms MLP in terms of NMSE and Cross-Entropy loss. Further in the project we aim to sophesticate the experiment by controlling and varying certain hyperparameters.
-Hyperparameters can be set and directly tuned in the main itself.
+The initial experiment reported a lower NMSE for the CNN than the MLP. Further
+experiments can compare additional hyperparameters and metrics.

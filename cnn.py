@@ -46,7 +46,7 @@ class train_cnn():
         elif type == "L1":
             return nn.L1Loss()
         else:
-            print("Invalid argument for loss type")
+            raise ValueError(f"Unsupported loss type: {type}")
         
     def getOptimizer(self, type):
         if type == "Adam":
@@ -54,7 +54,7 @@ class train_cnn():
         elif type == "sgd":
             return torch.optim.SGD(self.model.parameters(), self.lr)
         else:
-            print("Invalid argument for optimizer type")
+            raise ValueError(f"Unsupported optimizer type: {type}")
 
 
     def train(self, device):
@@ -111,7 +111,7 @@ class test_cnn():
         return average_loss
     
     def nmse(self, device):
-        nmse = 0.0
+        self.model.eval()
         numerator = 0.0
         denominator = 0.0
 
